@@ -16,6 +16,7 @@ import ProductDetailPage from './pages/user/ProductDetailPage'
 import ShopPage from './pages/user/ShopPage'
 import AddAddressPage from './pages/user/AddAddressPage'
 import './styles/global.css'
+import CartPage from './pages/user/CartPage.jsx'
 
 const router = createBrowserRouter([
   {path: '/login', element:<LoginPage/>},
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
     {path:'updateorder', element:<UpdateOrderStatusPage/>},
     {path:'checkoutpage', element:<CheckoutPage/>},
     {path:'orderdetail', element:<OrderDetailPage/>},
+    {path:'cartpage', element:<CartPage/>},
     {path:'orderspage', element:<OrdersPage/>},
     {path:'productdetail', element:<ProductDetailPage/>},
     {path:'shoppage', element:<ShopPage/>},

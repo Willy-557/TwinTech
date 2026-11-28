@@ -1,4 +1,5 @@
-import { createContext, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
+import { Navigate, useNavigate } from "react-router";
 
 export const AuthContext = createContext("")
 
@@ -7,12 +8,39 @@ export default function AuthProvider({children}){
     const [cart, setCart] = useState([])
     const [orders, setOrders] = useState([])
     const [users, setUsers] = useState([])
-    const [userNow, setUserNow] = useState(null)
+    const [userNow, setUserNow] = useState({
+        "id": 3,
+        "nama": "Aditya Rahman",
+        "email": "aditya@email.com",
+        "sandi": "aditya123",
+        "role": "member",
+        "telepon": "0812 3456 7890",
+        "alamat": [
+        {
+            "label": "Rumah",
+            "default": true,
+            "penerima": "Aditya Rahman",
+            "telepon": "0812 3456 7890",
+            "alamat": "Jl. Wijaya Kusuma No. 18, Kebayoran Baru, Jakarta Selatan"
+        },
+        {
+            "label": "Apartemen",
+            "default": false,
+            "penerima": "Aditya Rahman",
+            "telepon": "0812 3456 7890",
+            "alamat": "Apartemen Nusa Indah, Tower B No. 12, Jakarta Selatan"
+        }
+        ]
+    })
+    const [order,setOrder] = useState([]) 
+    {/* order ini buat kalau mau di checkout */}
+    const [currentPage,setCurrentPage] = useState('')
+
+    const [productSelected,setProductSelected] = useState({})
 
     function editBarang(id, namaProduk, harga, deskripsi, kategori) {
         const map = products.map((f) => f.id == id ? {...f, nama: namaProduk, harga: harga, kategori: kategori, deskripsi: deskripsi} : {...f})
         setProducts(map)
-        
     }   
 
     function tambahAlamat(idUser, labelAlamat, namaPenerima, noTelp, detailAlamat) {
@@ -87,8 +115,23 @@ export default function AuthProvider({children}){
         hapusBarang,
         hapusPesanan,
         checkout,
-        userNow
+        userNow,
+        setUserNow,
+        products,
+        productSelected,
+        setProductSelected,
+        currentPage,
+        setCurrentPage,
+        addToCart,
+        order,
+        setOrder
     }
+
+    useEffect(()=> {
+        window.api.load_products().then((e)=> setProducts(e))
+        window.api.load_users().then((e)=> setUsers(e))
+        window.api.load_orders().then((e)=> setOrders(e))
+    },[])
 
     return <AuthContext.Provider value={auth}>
         {children}
@@ -96,8 +139,8 @@ export default function AuthProvider({children}){
 }
 
 export function ProtectedRoute({ element }) {
-    const { user } = useContext(AuthContext);
-    if (user) {
+    const { userNow } = useContext(AuthContext);
+    if (userNow) {
         return element;
     }
     else {

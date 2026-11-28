@@ -1,5 +1,7 @@
 export default function OrdersPage() {
-    return (<>
-    
-    </>)
+    return (
+        <>
+            <h1>Orders</h1>
+        </>
+    )
 }
