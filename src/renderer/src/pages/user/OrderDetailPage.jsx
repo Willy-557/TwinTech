@@ -1,5 +1,9 @@
+
 export default function OrderDetailPage() {
-    return (<>
-    
-    </>)
+
+    return (
+        <>
+        
+        </>
+    )
 }
