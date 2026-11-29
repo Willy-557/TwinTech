@@ -118,7 +118,12 @@ export default function ProductDetailPage() {
                             <small style={{fontSize : '10px', color : '#ff7452'}}>Stok Habis !</small>
                         </div>
                         <div style={{display : 'flex', justifyContent : 'space-between'}}>
-                            <button style={{alignItems : 'center', textAlign : 'center', width : '49%', padding : '15px', borderRadius : '50px', color : 'white', backgroundColor : '#222851', border : selectedVarian.stok > 0 ? '2px solid gray' : '2px solid red', display : 'flex', gap : '5px', justifyContent : 'center', fontWeight : 'bold', cursor : 'pointer'}} disabled={selectedVarian.stok <= 0} onClick={()=> addToCart(productSelected.kode,jumlah, selectedVarian.warna)}><img src={keranjang} alt="" /> Tambah ke Keranjang</button>
+                            <button style={{alignItems : 'center', textAlign : 'center', width : '49%', padding : '15px', borderRadius : '50px', color : 'white', backgroundColor : '#222851', border : selectedVarian.stok > 0 ? '2px solid gray' : '2px solid red', display : 'flex', gap : '5px', justifyContent : 'center', fontWeight : 'bold', cursor : 'pointer'}} disabled={selectedVarian.stok <= 0} onClick={() => 
+                                    addToCart(productSelected.kode, jumlah, selectedVarian.warna)
+                                }>
+                                    <img src={keranjang} alt="" /> Tambah ke Keranjang
+                                    
+                            </button>
                             <button style={{width : '49%', padding : '10px', borderRadius : '50px', backgroundColor : '#C4F54D', border : selectedVarian.stok > 0 ? '2px solid black' : '2px solid red', fontWeight : 'bold', cursor : 'pointer'}} disabled={selectedVarian.stok <= 0} onClick={pesanSekarang}>Pesan Sekarang</button>
                         </div>
                     </div>

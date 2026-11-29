@@ -41,9 +41,11 @@ export default function AuthProvider({children}){
 
     const [productSelected,setProductSelected] = useState({})
 
-    useEffect(() => {
-        console.log(userNow)
-    }, [userNow])
+    useEffect(()=> {
+        window.api.load_products().then((e)=> setProducts(e))
+        window.api.load_users().then((e)=> setUsers(e))
+        window.api.load_orders().then((e)=> setOrders(e))
+    },[])
 
     function editBarang(id, namaProduk, harga, deskripsi, kategori) {
         const map = products.map((f) => f.id == id ? {...f, nama: namaProduk, harga: harga, kategori: kategori, deskripsi: deskripsi} : {...f})
@@ -60,84 +62,7 @@ export default function AuthProvider({children}){
         }
         const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
         setUsers(temp)
-        setUserNow({...userNow, alamat : [...userNow.alamat, alamatBaru]})
-    }
-
-    function ubahStatusPesanan(idPesanan, statusPesanan) {
-        const temp = orders.map((e) => e.id == idPesanan ? {...e, status: statusPesanan} : e)
-        setOrders(temp)
-    }
-
-    function hapusBarang(idBarang) {
-        const temp = products.filter((e) => e.id != idBarang)
-        setProducts(temp)
-    }
-
-    function hapusPesanan(idPesanan) {
-        const temp = orders.filter((e) => e.id != idPesanan)
-        setOrders(temp)
-    }
-
-    function checkout(userId, metodeBayar, alamatKirim, barang) {
-        const idBaru = orders.length == 0 ? 1 : orders[orders.length - 1].id + 1
-        const nomorBaru = "SRK-" + String(idBaru).padStart(4, '0')
-        let subtotal = 0
-        for(let i = 0; i < barang.length; i++) {
-            subtotal += Number(barang[i].jumlah) * Number(barang[i].harga)
-        }
-        const ongkir = 10000
-        const total = Number(subtotal) + ongkir
-        const pesananBaru = {
-            "id": idBaru,
-            "nomor": nomorBaru,
-            "userId": userId,
-            "tanggal": new Date().toLocaleDateString('en-CA'),
-            "status": "Ditinjau",
-            "metodePembayaran": metodeBayar,
-            "items": barang,
-            "subtotal": subtotal,
-            "ongkir": ongkir,
-            "total": total,
-            "alamatPengiriman": alamatKirim
-        }
-        setOrders([...orders, pesananBaru])
-    }
-
-    function addToCart(kode, jumlah) {
-        const cariBarang = products.find((e) => e.kode == kode)
-        if (jumlah > cariBarang.varian[0].stok) {
-            alert("Stok tidak cukup")
-            return
-        }
-
-        const cariBarangSama = cart.find((e) => e.kode === kode)
-        if (cariBarangSama) {
-            setCart([...cart, jumlah = cart.jumlah + 1])
-        } else {
-            const barangAkanDitambahkan = {
-                "kode": kode,
-                "nama": cariBarang.nama,
-                "warna": cariBarang.varian[0].warna,
-                "jumlah": jumlah,
-                "harga": cariBarang.harga,
-                "gambar": cariBarang.images
-            }
-            setCart([...cart, barangAkanDitambahkan])
-        }
-        console.log(cart)
-        
-    }   
-
-    function tambahAlamat(idUser, labelAlamat, namaPenerima, noTelp, detailAlamat) {
-        const alamatBaru = {
-            "label": labelAlamat,
-            "default": false,
-            "penerima": namaPenerima,
-            "telepon": noTelp,
-            "alamat": detailAlamat
-        }
-        const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
-        setUsers(temp)
+        setUserNow({...userNow, alamat : [...userNow.alamat,alamatBaru]})
     }
 
     function ubahStatusPesanan(idPesanan, statusPesanan) {
@@ -182,15 +107,26 @@ export default function AuthProvider({children}){
 
     function addToCart(kode, jumlah, warna) {
         const cariBarang = products.find((e) => e.kode == kode)
+        const varian = cariBarang.varian.find((e) => e.warna == warna)
+
         const barangAkanDitambahkan = {
-            "kode": cariBarang.varian.find((e)=> e.warna == warna).kode,
-            "nama": cariBarang.nama,
-            "warna": warna,
-            "jumlah": jumlah,
-            "harga": cariBarang.harga,
-            "gambar": `Assets/Produk/${cariBarang.merk}/${cariBarang.varian.find((e)=> e.warna == warna).kode}.${cariBarang.varian.find((e)=> e.warna == warna).image}`
+            kode: varian.kode,
+            nama: cariBarang.nama,
+            warna: warna,
+            jumlah: jumlah,
+            harga: cariBarang.harga,
+            gambar: `Assets/Produk/${cariBarang.merk}/${varian.kode}.${varian.image}`,
         }
-        setCart([...cart, barangAkanDitambahkan])
+
+        const cariBarang2 = cart.find((e) => e.kode == varian.kode) 
+        if (cariBarang2) {
+            setCart(
+                cart.map((e) => e.kode == varian.kode ? {...e, jumlah: e.jumlah + jumlah} : e)
+            )
+        } else {
+            setCart([...cart, barangAkanDitambahkan])
+        }
+
     }
 
     function ubahDataUser( nama, email) {
@@ -226,11 +162,7 @@ export default function AuthProvider({children}){
         ubahDataUser
     }
 
-    useEffect(()=> {
-        window.api.load_products().then((e)=> setProducts(e))
-        window.api.load_users().then((e)=> setUsers(e))
-        window.api.load_orders().then((e)=> setOrders(e))
-    },[])
+    
 
     return <AuthContext.Provider value={auth}>
         {children}
