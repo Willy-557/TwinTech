@@ -51,7 +51,6 @@ export default function AuthProvider({children}){
     }   
 
     function tambahAlamat(idUser, labelAlamat, namaPenerima, noTelp, detailAlamat) {
-        console.log("function masuk")
         const alamatBaru = {
             "label": labelAlamat,
             "default": false,
@@ -59,12 +58,9 @@ export default function AuthProvider({children}){
             "telepon": noTelp,
             "alamat": detailAlamat
         }
-        // const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
-        // setUsers(temp)
-        // window.api.save_users(temp)
-        const temp2 = {...userNow, alamat: [...userNow.alamat, alamatBaru]}
-        setUserNow(temp2)
-        console.log(temp2)
+        const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
+        setUsers(temp)
+        setUserNow({...userNow, alamat : [...userNow.alamat, alamatBaru]})
     }
 
     function ubahStatusPesanan(idPesanan, statusPesanan) {
@@ -113,16 +109,23 @@ export default function AuthProvider({children}){
             alert("Stok tidak cukup")
             return
         }
-        
-        const barangAkanDitambahkan = {
-            "kode": kode,
-            "nama": cariBarang.nama,
-            "warna": cariBarang.varian[0].warna,
-            "jumlah": jumlah,
-            "harga": cariBarang.harga,
-            "gambar": cariBarang.images
+
+        const cariBarangSama = cart.find((e) => e.kode === kode)
+        if (cariBarangSama) {
+            setCart([...cart, jumlah = cart.jumlah + 1])
+        } else {
+            const barangAkanDitambahkan = {
+                "kode": kode,
+                "nama": cariBarang.nama,
+                "warna": cariBarang.varian[0].warna,
+                "jumlah": jumlah,
+                "harga": cariBarang.harga,
+                "gambar": cariBarang.images
+            }
+            setCart([...cart, barangAkanDitambahkan])
         }
-        setCart([...cart, barangAkanDitambahkan])
+        console.log(cart)
+        
     }   
 
     function tambahAlamat(idUser, labelAlamat, namaPenerima, noTelp, detailAlamat) {
