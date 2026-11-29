@@ -5,7 +5,7 @@ import panahBack from '../../../public/Assets/PanahBack.png'
 import kunci from '../../../public/Assets/gembok.png'
 
 export default function CheckoutPage() {
-    const {order, userNow, tambahAlamat, checkout, setCurrenPage} = useContext(AuthContext)
+    const {order, userNow, tambahAlamat, checkout, setCurrentPage, currentPage, setCart} = useContext(AuthContext)
     const navigate = useNavigate()
     const [alamatSelected,setAlamatSelected] = useState('')
     const [formAlamat,setFormAlamat] = useState(false)
@@ -62,9 +62,10 @@ export default function CheckoutPage() {
     }
 
     function lakukanCheckout() {
+        {currentPage == 'cartpage' ? setCart([]) : ''}
         checkout(userNow.id, pembayaran, alamat, order)
         navigate('/orderspage')
-        setCurrenPage(orderspage)
+        setCurrentPage("orderspage")
     }
 
     return (

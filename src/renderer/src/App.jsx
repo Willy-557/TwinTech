@@ -70,7 +70,7 @@ function App() {
                       <img src={belanja} alt="" />
                       <p>Belanja</p>
                     </NavLink>
-                    <NavLink style={currentPage == 'cartpage' ? {...navStyle,...activePage} : navStyle} className="hoverNavigasi" to="/cartpage" onClick={()=> setCurrentPage('orderdetail')}>
+                    <NavLink style={currentPage == 'cartpage' ? {...navStyle,...activePage} : navStyle} className="hoverNavigasi" to="/cartpage" onClick={()=> setCurrentPage('cartpage')}>
                         <img src={keranjang} alt="" />
                         <p>Keranjang</p>
                     </NavLink>

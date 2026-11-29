@@ -95,15 +95,15 @@ export default function AuthProvider({children}){
         setOrders([...orders, pesananBaru])
     }
 
-    function addToCart(kode, jumlah) {
+    function addToCart(kode, jumlah, warna) {
         const cariBarang = products.find((e) => e.kode == kode)
         const barangAkanDitambahkan = {
-            "kode": kode,
+            "kode": cariBarang.varian.find((e)=> e.warna == warna).kode,
             "nama": cariBarang.nama,
-            "warna": cariBarang.kode.warna,
+            "warna": warna,
             "jumlah": jumlah,
             "harga": cariBarang.harga,
-            "gambar": cariBarang.images
+            "gambar": `Assets/Produk/${cariBarang.merk}/${cariBarang.varian.find((e)=> e.warna == warna).kode}.${cariBarang.varian.find((e)=> e.warna == warna).image}`
         }
         setCart([...cart, barangAkanDitambahkan])
     }
@@ -124,7 +124,9 @@ export default function AuthProvider({children}){
         setCurrentPage,
         addToCart,
         order,
-        setOrder
+        setOrder,
+        cart,
+        setCart
     }
 
     useEffect(()=> {
