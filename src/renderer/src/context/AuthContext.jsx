@@ -34,6 +34,8 @@ export default function AuthProvider({children}){
     })
     const [order,setOrder] = useState([]) 
     {/* order ini buat kalau mau di checkout */}
+    const [detailPesanan,setDetailPesanan] = useState('')
+    {/* ini untuk menyimpan pesanan yang diklik */}
     const [currentPage,setCurrentPage] = useState('')
 
     const [productSelected,setProductSelected] = useState({})
@@ -126,7 +128,10 @@ export default function AuthProvider({children}){
         order,
         setOrder,
         cart,
-        setCart
+        setCart,
+        orders,
+        detailPesanan,
+        setDetailPesanan
     }
 
     useEffect(()=> {

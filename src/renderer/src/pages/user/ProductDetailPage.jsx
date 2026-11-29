@@ -5,7 +5,7 @@ import { AuthContext } from '../../context/AuthContext'
 import keranjang from '../../../public/Assets/KeranjangPutih.png'
 
 export default function ProductDetailPage() {
-    const {productSelected, addToCart, setOrder} = useContext(AuthContext)
+    const {productSelected, addToCart, setOrder, setDetailPesanan} = useContext(AuthContext)
     const [selectedVarian,setSelectedVarian] = useState('')
     const [jumlah,setJumlah] = useState(1)
     const navigate = useNavigate()
