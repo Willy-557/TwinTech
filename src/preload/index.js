@@ -7,7 +7,8 @@ const api = {
   load_products :  () => ipcRenderer.invoke('load_products'),
   load_users :  () => ipcRenderer.invoke('load_users'),
   save_orders : (data) => ipcRenderer.invoke('save_orders', data),
-  load_orders : () => ipcRenderer.invoke('load_orders')
+  load_orders : () => ipcRenderer.invoke('load_orders'),
+  save_users : (data) => ipcRenderer.invoke('save_users', data)
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

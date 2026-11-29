@@ -60,6 +60,10 @@ app.whenReady().then(() => {
     fs.writeFileSync('./src/renderer/src/data/products.json', JSON.stringify(data, null, 2))
   })
 
+  ipcMain.handle('save_users', function(event, data) {
+    fs.writeFileSync('./src/renderer/src/data/users.json', JSON.stringify(data, null, 2))
+  })
+
   ipcMain.handle('load_products', function() {
     return JSON.parse(fs.readFileSync('./src/renderer/src/data/products.json'))
   })

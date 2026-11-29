@@ -30,7 +30,7 @@ export default function ProfilePage() {
             <h1>Edit Data Diri</h1>
             <br />
             <div style={{width : '55%', backgroundColor : '#222851', padding : '25px', borderRadius : '20px', marginTop : '20px', color : 'white'}}>
-                <h2>Tambah Alamat</h2>
+                <h2>Informasi Penerima</h2>
                 <br />
                 <label style={{fontSize : '11px', color : '#B8BCD0'}}>Nama</label><br />
                 <input type="text" placeholder="Contoh : Rumah, Kantor, Apartement" style={{color : 'white', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={nama} onChange={(e)=> setNama(e.target.value)}/><br/><br/>

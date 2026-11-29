@@ -41,12 +41,17 @@ export default function AuthProvider({children}){
 
     const [productSelected,setProductSelected] = useState({})
 
+    useEffect(() => {
+        console.log(userNow)
+    }, [userNow])
+
     function editBarang(id, namaProduk, harga, deskripsi, kategori) {
         const map = products.map((f) => f.id == id ? {...f, nama: namaProduk, harga: harga, kategori: kategori, deskripsi: deskripsi} : {...f})
         setProducts(map)
     }   
 
     function tambahAlamat(idUser, labelAlamat, namaPenerima, noTelp, detailAlamat) {
+        console.log("function masuk")
         const alamatBaru = {
             "label": labelAlamat,
             "default": false,
@@ -54,8 +59,12 @@ export default function AuthProvider({children}){
             "telepon": noTelp,
             "alamat": detailAlamat
         }
-        const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
-        setUsers(temp)
+        // const temp = users.map((e) => e.id === idUser ? {...e, alamat: [...e.alamat, alamatBaru]} : e)
+        // setUsers(temp)
+        // window.api.save_users(temp)
+        const temp2 = {...userNow, alamat: [...userNow.alamat, alamatBaru]}
+        setUserNow(temp2)
+        console.log(temp2)
     }
 
     function ubahStatusPesanan(idPesanan, statusPesanan) {
