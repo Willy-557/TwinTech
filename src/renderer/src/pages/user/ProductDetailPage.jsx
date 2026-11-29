@@ -56,7 +56,7 @@ export default function ProductDetailPage() {
             harga: productSelected.harga,
             gambar: `/Assets/Produk/${productSelected.merk}/${selectedVarian.kode}.${selectedVarian.image}`
         }])
-        navigate('/orderdetail')
+        navigate('/checkoutpage')
     }
 
     return (
