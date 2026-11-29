@@ -18,7 +18,7 @@ export default function OrderDetailPage() {
         <>
             <h1>Detail Pesanan</h1>
             <p style={{color : 'gray'}}>{detailPesanan.nomor}</p><br />
-            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer'}} onClick={()=> navigate('/orderspage')}>
+            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer', color : '#3A4066'}} onClick={()=> navigate('/orderspage')}>
                 <img src={panahBack} alt="" /> 
                 <small>kembali ke Pesanan</small>
             </div>

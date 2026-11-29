@@ -65,7 +65,7 @@ export default function CartPage() {
         <>  
             {cart.length > 0 ? (
                 <div>
-                <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer'}} onClick={belanja}>
+                <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer', color : "#3A4066"}} onClick={belanja}>
                     <img src={panahBack} alt="" /> 
                     <small>Lanjut Belanja</small>
                 </div>

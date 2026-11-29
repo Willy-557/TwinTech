@@ -61,7 +61,7 @@ export default function ProductDetailPage() {
 
     return (
         <div style={{width : '100%'}}>
-            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer'}} onClick={()=> navigate('/shoppage')}>
+            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer', color : '#3A4066'}} onClick={()=> navigate('/shoppage')}>
                 <img src={panahBack} alt="" /> 
                 <small>kembali ke halaman sebelumnya</small>
             </div>

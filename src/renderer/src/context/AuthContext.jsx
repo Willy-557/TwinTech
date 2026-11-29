@@ -110,6 +110,14 @@ export default function AuthProvider({children}){
         setCart([...cart, barangAkanDitambahkan])
     }
 
+    function ubahDataUser( nama, email) {
+        const temp = []
+        users.map((e)=> e.id == userNow.id ? temp.push({...e, nama, email}) : temp.push(e) )
+        
+        setUsers(temp)
+        setUserNow({...userNow,nama, email})
+    }
+
     const auth = {
         editBarang, 
         tambahAlamat,
@@ -131,7 +139,8 @@ export default function AuthProvider({children}){
         setCart,
         orders,
         detailPesanan,
-        setDetailPesanan
+        setDetailPesanan,
+        ubahDataUser
     }
 
     useEffect(()=> {

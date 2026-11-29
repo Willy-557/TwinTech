@@ -83,7 +83,7 @@ function App() {
               }
             </div>
             <div>
-              <NavLink to='' style={{...navStyle, display : 'block', marginLeft : '-15px'}} className="hoverNavigasi">
+              <NavLink to='/profilepage' style={currentPage == 'profilepage' ? {...navStyle,...activePage, display : 'block', marginLeft : '-15px'} : {...navStyle,display : 'block', marginLeft : '-15px'}} className="hoverNavigasi" onClick={()=> setCurrentPage('profilepage')}>
                 <b style={{fontSize : '12px', color : 'white', marginBottom : '5px'}}>{userNow.nama.toUpperCase()}</b>
                 <p style={{fontSize : '10px'}}>{userNow.role.toUpperCase()}</p>
               </NavLink>

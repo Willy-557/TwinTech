@@ -17,6 +17,7 @@ import ShopPage from './pages/user/ShopPage'
 import AddAddressPage from './pages/user/AddAddressPage'
 import './styles/global.css'
 import CartPage from './pages/user/CartPage.jsx'
+import ProfilePage from './pages/user/ProfilePage.jsx'
 
 const router = createBrowserRouter([
   {path: '/login', element:<LoginPage/>},
@@ -32,7 +33,8 @@ const router = createBrowserRouter([
     {path:'orderspage', element:<OrdersPage/>},
     {path:'productdetail', element:<ProductDetailPage/>},
     {path:'shoppage', element:<ShopPage/>},
-    {path:'addaddress', element:<AddAddressPage/>}
+    {path:'addaddress', element:<AddAddressPage/>},
+    {path:'profilepage', element:<ProfilePage/>}
   ]}
 ]) 
 

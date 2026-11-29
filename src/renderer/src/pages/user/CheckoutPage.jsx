@@ -71,7 +71,7 @@ export default function CheckoutPage() {
     return (
         <div style={{width : '100%'}}>
             <h1>Checkout</h1>
-            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer', marginTop : '20px'}} onClick={()=> navigate('/productdetail')}>
+            <div style={{alignItems : 'center', display : 'flex', gap : '10px', cursor : 'pointer', marginTop : '20px', color : '#3A4066'}} onClick={()=> navigate('/productdetail')}>
                 <img src={panahBack} alt="" /> 
                 <small>kembali ke halaman sebelumnya</small>
             </div>
@@ -155,13 +155,13 @@ export default function CheckoutPage() {
                 <h2>Tambah Alamat</h2>
                 <br />
                 <label style={{fontSize : '11px', color : '#B8BCD0'}}>Label Alamat</label><br />
-                <input type="text" placeholder="Contoh : Rumah, Kantor, Apartement" style={{color : '#8e94b8', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={label} onChange={(e)=> setLabel(e.target.value)}/><br/><br/>
+                <input type="text" placeholder="Contoh : Rumah, Kantor, Apartement" style={{color : 'white', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={label} onChange={(e)=> setLabel(e.target.value)}/><br/><br/>
                 <label style={{fontSize : '11px', color : '#B8BCD0'}}>Nama Penerima</label><br />
-                <input type="text" placeholder="Masukkan Nama Lengkap" style={{color : '#8e94b8', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={nama} onChange={(e)=> setNama(e.target.value)}/><br/><br/>
+                <input type="text" placeholder="Masukkan Nama Lengkap" style={{color : 'white', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={nama} onChange={(e)=> setNama(e.target.value)}/><br/><br/>
                 <label style={{fontSize : '11px', color : '#B8BCD0'}}>Nomor Telepon</label><br />
-                <input type="text" placeholder="Contoh : 081234567890" style={{color : '#8e94b8', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={telepon} onChange={(e)=> setTelepon(e.target.value)}/><br/><br/>
+                <input type="number" placeholder="Contoh : 081234567890" style={{color : 'white', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={telepon} onChange={(e)=> setTelepon(e.target.value)}/><br/><br/>
                 <label style={{fontSize : '11px', color : '#B8BCD0'}}>Label Alamat</label><br />
-                <input type="text" placeholder="Nama jalan, RT, RW" style={{color : '#8e94b8', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={alamat} onChange={(e)=> setAlamat(e.target.value)}/><br/><br/>
+                <input type="text" placeholder="Nama jalan, RT, RW" style={{color : 'white', backgroundColor : '#1b2044',border : '1px solid #7B68EE', padding : '15px', width : '100%', borderRadius : '10px', marginTop : '5px'}} value={alamat} onChange={(e)=> setAlamat(e.target.value)}/><br/><br/>
                 <small style={{fontSize : '10px', color : '#ff7452', marginLeft : '5px', display : error ? '' : 'none'}}>Inputan Tidak Boleh Kosong!</small>
                 <button style={{width : '100%', padding : '10px', borderRadius : '50px', backgroundColor : '#C4F54D', border : '2px solid black' , fontWeight : 'bold', cursor : 'pointer'}} onClick={tambah}>Simpan Alamat</button>
             </div>
