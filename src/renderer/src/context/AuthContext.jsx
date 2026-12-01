@@ -9,29 +9,39 @@ export default function AuthProvider({children}){
     const [cart, setCart] = useState([])
     const [orders, setOrders] = useState([])
     const [users, setUsers] = useState([])
+    // const [userNow, setUserNow] = useState({
+    //     "id": 3,
+    //     "nama": "Aditya Rahman",
+    //     "email": "aditya@email.com",
+    //     "sandi": "aditya123",
+    //     "role": "member",
+    //     "telepon": "0812 3456 7890",
+    //     "alamat": [
+    //     {
+    //         "label": "Rumah",
+    //         "default": true,
+    //         "penerima": "Aditya Rahman",
+    //         "telepon": "0812 3456 7890",
+    //         "alamat": "Jl. Wijaya Kusuma No. 18, Kebayoran Baru, Jakarta Selatan"
+    //     },
+    //     {
+    //         "label": "Apartemen",
+    //         "default": false,
+    //         "penerima": "Aditya Rahman",
+    //         "telepon": "0812 3456 7890",
+    //         "alamat": "Apartemen Nusa Indah, Tower B No. 12, Jakarta Selatan"
+    //     }
+    //     ]
+    // })
+
     const [userNow, setUserNow] = useState({
-        "id": 3,
-        "nama": "Aditya Rahman",
-        "email": "aditya@email.com",
-        "sandi": "aditya123",
-        "role": "member",
-        "telepon": "0812 3456 7890",
-        "alamat": [
-        {
-            "label": "Rumah",
-            "default": true,
-            "penerima": "Aditya Rahman",
-            "telepon": "0812 3456 7890",
-            "alamat": "Jl. Wijaya Kusuma No. 18, Kebayoran Baru, Jakarta Selatan"
-        },
-        {
-            "label": "Apartemen",
-            "default": false,
-            "penerima": "Aditya Rahman",
-            "telepon": "0812 3456 7890",
-            "alamat": "Apartemen Nusa Indah, Tower B No. 12, Jakarta Selatan"
-        }
-        ]
+        "id": 1,
+        "nama": "Admin",
+        "email": "admin@twintech.com",
+        "sandi": "admin12345",
+        "role": "admin",
+        "telepon": "",
+        "alamat": []
     })
     const [order,setOrder] = useState([]) 
     {/* order ini buat kalau mau di checkout */}
