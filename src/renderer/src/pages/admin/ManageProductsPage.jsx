@@ -4,8 +4,10 @@ import { AuthContext } from '../../context/AuthContext';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
+import { useNavigate } from 'react-router';
 
 export default function ManageProductsPage() {
+    const navigate = useNavigate()
     const { products } = useContext(AuthContext);
 
     const columns = [
@@ -45,7 +47,7 @@ export default function ManageProductsPage() {
                         <DeleteIcon />
                     </IconButton>
 
-                    <IconButton aria-label="edit">
+                    <IconButton aria-label="edit" onClick={() => navigate("/productform")}>
                         <EditIcon />
                     </IconButton>
                 </>
@@ -65,7 +67,6 @@ export default function ManageProductsPage() {
                     rows={products}
                     columns={columns}
                     getRowId={(row) => row.kode}
-                    checkboxSelection
                 />
             </div>
         </>
