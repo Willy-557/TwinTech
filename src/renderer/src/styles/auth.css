@@ -1,0 +1,73 @@
+/* Halaman Masuk & Daftar. Semua selector di-scope ke .auth agar tidak bentrok dengan halaman lain. */
+.auth {
+  --bg-page: #f2f4fa;
+  --card: #232a52;
+  --field: #1b1f45;
+  --field-line: #2e3563;
+  --focus: #6f66e8;
+  --lime: #cdf564;
+  --ink: #0d0f1a;
+  --muted: #9aa0c4;
+  --error: #ff9a9a;
+  background: var(--bg-page);
+  color: #fff;
+  min-height: 100vh;
+}
+.auth .layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+/* Panel kiri */
+.auth .hero {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 clamp(40px, 7vw, 100px);
+  background:
+    radial-gradient(60% 40% at 85% 5%, rgba(88, 76, 200, .75), transparent 70%),
+    radial-gradient(50% 35% at 5% 100%, rgba(110, 130, 30, .55), transparent 70%),
+    var(--hero-img) center / cover no-repeat,
+    var(--ink);
+}
+.auth .hero h1 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.12; font-weight: 700; max-width: 11em; }
+.auth .hero .tag { margin: 22px 0 14px; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--lime); }
+.auth .hero .desc { font-size: 14px; line-height: 1.6; color: #d6d9ec; max-width: 30em; }
+.auth .fitur { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 14px; }
+.auth .fitur li { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.auth .fitur .ikon { width: 32px; height: 32px; flex: none; }
+
+/* Panel kanan */
+.auth .panel { position: relative; display: grid; place-items: center; padding: 100px 32px 48px; }
+.auth .logo { position: absolute; top: 40px; left: clamp(32px, 6vw, 56px); }
+.auth .logo img { height: 40px; display: block; mix-blend-mode: multiply; }
+.auth .card {
+  width: 100%; max-width: 370px; padding: 28px 30px;
+  background: var(--card); border-radius: 28px;
+  box-shadow: 0 24px 50px rgba(35, 42, 82, .25);
+}
+.auth .card h2 { font-size: 24px; font-weight: 700; }
+.auth .card .sub { margin-top: 4px; font-size: 11px; color: var(--muted); }
+.auth form { margin-top: 18px; display: grid; gap: 14px; }
+.auth label { display: grid; gap: 6px; font-size: 11px; }
+.auth input {
+  height: 40px; padding: 0 14px; font: inherit; font-size: 12px; color: #fff;
+  background: var(--field); border: 1px solid var(--field-line); border-radius: 12px; outline: none;
+  transition: border-color .15s;
+}
+.auth input::placeholder { color: #727aa8; }
+.auth input:focus { border-color: var(--focus); box-shadow: 0 0 0 2px rgba(111, 102, 232, .35); }
+.auth input[aria-invalid="true"] { border-color: var(--error); }
+.auth .pesan { font-size: 12px; color: var(--error); }
+.auth .pesan.ok { color: var(--lime); }
+.auth button {
+  height: 36px; margin-top: 6px; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink);
+  background: var(--lime); border: 0; border-radius: 999px; cursor: pointer;
+}
+.auth button:hover { filter: brightness(1.05); }
+.auth button:focus-visible, .auth a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.auth button:disabled { opacity: .6; cursor: wait; }
+.auth .alih { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--field-line); text-align: center; font-size: 11px; color: var(--muted); }
+.auth .alih a { color: var(--lime); font-weight: 700; text-decoration: none; margin-left: 4px; }
+.auth .alih a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .auth .layout { grid-template-columns: 1fr; }
+  .auth .hero { display: none; }
+  .auth .panel { padding-top: 96px; }
+}
