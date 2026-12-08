@@ -23,7 +23,6 @@ import AddAddressPage from './pages/user/AddAddressPage'
 const admin = (el) => <RoleGuard allow="admin">{el}</RoleGuard>
 const member = (el) => <RoleGuard allow="member">{el}</RoleGuard>
 
-// Hash router: aplikasi Electron dimuat dari file://, jadi BrowserRouter tidak bisa dipakai.
 const router = createHashRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },

@@ -1,69 +1,91 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
-import usersSeed from '../data/users.json'
+import { createContext, useContext, useState } from "react";
+import { Navigate } from "react-router";
+import usersSeed from "../data/users.json";
 
-const KEY_BARU = 'twintech_users_baru'
-const KEY_SESI = 'twintech_sesi'
+const KEY_BARU = "twintech_users_baru";
+const KEY_SESI = "twintech_sesi";
 
-const AuthContext = createContext(null)
+export const AuthContext = createContext("");
 
 function baca(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback
+    const data = JSON.parse(localStorage.getItem(key));
+    return data ? data : fallback;
   } catch {
-    return fallback
+    return fallback;
   }
 }
 
-// Data dummy (users.json) + akun yang didaftarkan lewat aplikasi (localStorage)
-const semuaUser = () => [...usersSeed, ...baca(KEY_BARU, [])]
-
-export function AuthProvider({ children }) {
-  const [sesi, setSesi] = useState(() => baca(KEY_SESI, null))
-
-  const login = useCallback((email, sandi) => {
-    const user = semuaUser().find((u) => u.email.toLowerCase() === email && u.sandi === sandi)
-    if (!user) return null
-    const data = { id: user.id, nama: user.nama, email: user.email, role: user.role }
-    localStorage.setItem(KEY_SESI, JSON.stringify(data))
-    setSesi(data)
-    return data
-  }, [])
-
-  const register = useCallback(({ nama, email, sandi }) => {
-    const users = semuaUser()
-    if (users.some((u) => u.email.toLowerCase() === email)) {
-      return { ok: false, galat: 'email', pesan: 'Email ini sudah terdaftar. Silakan masuk.' }
-    }
-    const baru = baca(KEY_BARU, [])
-    baru.push({
-      id: Math.max(0, ...users.map((u) => u.id)) + 1,
-      nama,
-      email,
-      sandi,
-      role: 'member',
-      telepon: '',
-      alamat: []
-    })
-    localStorage.setItem(KEY_BARU, JSON.stringify(baru))
-    return { ok: true }
-  }, [])
-
-  const logout = useCallback(() => {
-    localStorage.removeItem(KEY_SESI)
-    setSesi(null)
-  }, [])
-
-  const value = useMemo(
-    () => ({ sesi, login, register, logout, daftarUser: semuaUser }),
-    [sesi, login, register, logout]
-  )
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+function semuaUser() {
+  return [...usersSeed, ...baca(KEY_BARU, [])];
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth harus dipakai di dalam <AuthProvider>')
-  return ctx
+export default function Auth({ children }) {
+  const [sesi, setSesi] = useState(baca(KEY_SESI, null));
+  const [isLoginError, setIsLoginError] = useState(false);
+  const [registerError, setRegisterError] = useState("");
+
+  function login(email, sandi) {
+    const user = semuaUser().find(
+      (u) => u.email.toLowerCase() == email.toLowerCase() && u.sandi == sandi
+    );
+    if (user) {
+      const data = { id: user.id, nama: user.nama, email: user.email, role: user.role };
+      localStorage.setItem(KEY_SESI, JSON.stringify(data));
+      setSesi(data);
+      setIsLoginError(false);
+      return true;
+    } else {
+      setIsLoginError(true);
+    }
+  }
+
+  function register(nama, email, sandi) {
+    if (nama != "" && email != "" && sandi != "") {
+      const users = semuaUser();
+      // cek apakah email unik
+      const emailFound = users.find((u) => u.email.toLowerCase() == email.toLowerCase());
+      if (emailFound) {
+        setRegisterError("Email ini sudah terdaftar. Silakan masuk.");
+      } else {
+        const newId = Math.max(0, ...users.map((u) => u.id)) + 1;
+        const newUser = {
+          id: newId,
+          nama,
+          email,
+          sandi,
+          role: "member",
+          telepon: "",
+          alamat: [],
+        };
+        const userBaru = [...baca(KEY_BARU, []), newUser];
+        localStorage.setItem(KEY_BARU, JSON.stringify(userBaru));
+        setRegisterError("");
+        return true;
+      }
+    } else {
+      setRegisterError("Semua input harus diisi");
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem(KEY_SESI);
+    setSesi(null);
+  }
+
+  const auth = { sesi, login, isLoginError, register, registerError, logout, daftarUser: semuaUser };
+
+  return <AuthContext.Provider value={auth}>
+    {children}
+  </AuthContext.Provider>
+}
+
+export function ProtectedRoute({ element }) {
+  const { sesi } = useContext(AuthContext);
+  if (sesi) {
+    return element;
+  }
+  else {
+    return <Navigate to="/login" />
+  }
 }

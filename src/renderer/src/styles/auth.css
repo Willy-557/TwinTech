@@ -1,4 +1,4 @@
-/* Halaman Masuk & Daftar. Semua selector di-scope ke .auth agar tidak bentrok dengan halaman lain. */
+
 .auth {
   --bg-page: #f2f4fa;
   --card: #232a52;
